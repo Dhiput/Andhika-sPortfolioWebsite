@@ -1,10 +1,11 @@
-# Website Portfolio Andhika Putradhitya — v36
+# Website Portfolio Andhika Putradhitya — v37
 
 ## Isi paket
 
 ```
 index.html                         — seluruh situs (CSS, JS, thumbnail, CV ter-embed)
 assets/fonts/KahfSans-*.woff2      — font Kahf Sans (body copy & sub-headline)
+assets/cv/CV_Andhika_Putradhitya.pdf — CV terbaru (View CV = buka di tab baru, Download CV = unduh)
 assets/video/showcase.mp4          — showreel hero, 5,0 MB
 assets/video/tsof-trailer.mp4      — trailer blok sorotan The Soul of Founder, 1,1 MB
 assets/video/kahf-imx_v1.mp4       — Tanya Kahf Bro (IMX), 5,0 MB
@@ -17,6 +18,12 @@ assets/img/xp/*.webp               — 7 gambar kartu Track Record, 1800 px
 
 **Seluruh folder harus ikut.** Deploy: `vercel --prod` dari dalam folder ini
 (pilih *Link to existing project*), atau seret folder ke app.netlify.com/drop.
+
+## Perubahan v37 — CV terbaru (15 Des 2026)
+
+- Teks 4 sorotan Paragon = 4 bullet CV terbaru persis (75 video, 10+ brief, 6 aktivasi, Instagram).
+- CV jadi file PDF sungguhan di assets/cv/ (bukan lagi tertanam di index.html): View CV membuka PDF, Download CV mengunduhnya.
+  Link langsung: dhika-portfolio-website.vercel.app/assets/cv/CV_Andhika_Putradhitya.pdf
 
 ## Perubahan v36
 
