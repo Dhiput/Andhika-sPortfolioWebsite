@@ -1,9 +1,10 @@
-# Website Portfolio Andhika Putradhitya — v30
+# Website Portfolio Andhika Putradhitya — v36
 
 ## Isi paket
 
 ```
 index.html                         — seluruh situs (CSS, JS, thumbnail, CV ter-embed)
+assets/fonts/KahfSans-*.woff2      — font Kahf Sans (body copy & sub-headline)
 assets/video/showcase.mp4          — showreel hero, 5,0 MB
 assets/video/tsof-trailer.mp4      — trailer blok sorotan The Soul of Founder, 1,1 MB
 assets/video/kahf-imx_v1.mp4       — Tanya Kahf Bro (IMX), 5,0 MB
@@ -16,6 +17,62 @@ assets/img/xp/*.webp               — 7 gambar kartu Track Record, 1800 px
 
 **Seluruh folder harus ikut.** Deploy: `vercel --prod` dari dalam folder ini
 (pilih *Link to existing project*), atau seret folder ke app.netlify.com/drop.
+
+## Perubahan v36
+
+- Angka di semua sorotan Paragon ikut menghitung BYON Grand Prix (latest drop):
+  01 = 75 video (grup baru "BYON Grand Prix" 4 video) · 02 = 10+ brief · 03 = 6 aktivasi. Summary ikut 75 / 10+.
+- "Kahf x BYON" → "BYON GP Fighters Photoshoot" (grup foto) dan "BYON GP Fighters" (brief & teks). Grup video booth = "BYON GP · Kahf Booth".
+- Foto face wash feature diberi nama Aditya Armadani; semua foto fighters diberi label "ft.".
+- Video gagal dimuat: cover grayscale besar (±680 px) + ikon video-off + "Video unavailable", jelas bahwa yang tampil hanya cover.
+- Tombol "Open original" di kanan atas penampil dihapus.
+
+## Perubahan v35
+
+- Products di blok tale of the tape memakai nama produk lengkap.
+- Caption Latest drop divariasikan (tidak lagi semuanya "shot and edited on the spot").
+- Label kecil "ft. nama KOL" di sudut kiri bawah video yang menampilkan talent: Andreas, Indra Priawan, King Haris, KKCal, Andrew (Michael Klakson).
+- Pesan video gagal dimuat diperjelas (file video tidak ada di salinan situs ini).
+
+## Perubahan v34
+
+- Font body copy & sub-headline seluruh situs = **Kahf Sans** (Regular + Bold, woff2 17 KB total). Judul besar tetap Bricolage Grotesque.
+- Penanda baru jadi tag datar yang tenang: [● NEW] LATEST DROP | DEC 2026 — tidak berputar, tidak melingkar. Versi mini di chip.
+- Latar Latest drop gelap tapi tembus (situs di belakang samar terlihat, di-blur).
+- Blok konteks "tale of the tape" ala kartu tarung (Venue, The drop, Products, Featuring) dengan garis sudut merah/biru.
+  Diatur dari data (`tape`, `theme`), jadi latest drop berikutnya bisa membawa blok & tema sendiri.
+
+## Perubahan v33
+
+- Latest drop dirapikan: kolom teks kiri, panggung kartu tengah (kartu dijepit agar tak keluar kolomnya), ronde & tombol kanan. Tidak ada teks/gambar/dekorasi yang menumpuk.
+- Nama produk masuk ke body copy penjelasan, bukan blok sendiri.
+- Penanda baru = komponen **Fresh seal** (`freshSeal()`): segel bulat berputar "LATEST DROP" + NEW. Pakai ulang dengan `new: true` pada grup/media.
+- Gerak diam (sway) hanya di Latest drop; sorotan di bawahnya diam, hanya "napas" saat hover.
+- Tahan & geser: semua kartu ikut kursor; lepas = terkunci ke kartu terdekat (geser kiri = kartu kanan maju).
+- Kartu depan autoplay tanpa syarat (juga saat mode hemat animasi); suara on/off di pojok.
+- Geometri panggung tetap → tidak ada lagi kartu membesar lalu mengecil saat pindah dari Latest drop.
+- On-ground interviews: King Haris deo, King Haris × KKCal, GAW dihapus dari tampilan. Grup "BYON GP Photoshoot".
+- Video gagal dimuat → cover + tombol "Watch the original".
+
+## Perubahan v32 — Latest drop versi "fight night"
+
+- Kartu depan dibuat setinggi panggung (±640 px di laptop 1440×900), panggung naik ke pita judul.
+- Judul kartu bukan nama file lagi: Inside the Kahf Booth · Fresh Face, Fight Night · Stay Dry Ringside · Andrew's Booth Skit · The Crowd Take Brief.
+  Subjudul: Face Wash Skin Energizing and Brightening, Antiperspirant Deodorant Extra Dry.
+- Kartu depan autoplay; tombol suara on/off di pojok kartu. Tahan klik kiri + geser = swipe manual. Hover = membesar-mengecil pelan.
+- Penanda "NEW CHALLENGER!" (stempel gaya game tarung) + penghitung "Round 01/05" + tali ring tipis sebagai aksen.
+- Susunan kartu tidak simetris (tinggi & kemiringan beda tiap posisi).
+- Mode gelap: badge, chip aktif, tombol panah, label kategori sekarang kontras.
+
+## Perubahan v31 — Latest drop: BYON Grand Prix 2026
+
+- Buka kartu ParagonCorp → layar pertama **Latest drop** (tanpa kotak putih, latar gelap): kartu melayang sesuai rasio aslinya.
+  Tengah = KAHF BOOTH @ BYON GP, kiri = FW biru, kanan = DEO hitam; lalu Andrew (Michael Klakson) dan brief.
+  Hover = goyang kecil · klik kartu samping/ruang kosong/tombol Shuffle = kartu dikocok · klik kartu depan = putar di penampil.
+- Scroll ke bawah = 4 sorotan lama (01–04), layout dipisah: panel teks kiri, bukti melayang di kanan.
+- On-ground interviews (26 = 12 + 14 BYON Q&A, digabung): KOL/figur dulu (Andreas, Andrew, Indra Priawan, King Haris, KKCal), baru pengunjung.
+- Brief BYON GP (slide 1, 2, 8, 12, 18) di grup Campaign briefs; grup baru "BYON GP 2026" di halaman aktivasi.
+- Cover kartu ParagonCorp = kolase Kahf baru.
 
 ## Perubahan v30 — semua brief dari PDF asli
 

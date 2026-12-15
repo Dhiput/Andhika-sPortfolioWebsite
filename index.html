@@ -51,7 +51,7 @@
   --frame:      1.8px solid var(--ink);
 
   --f-display:  'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --f-body:     'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --f-body:     'Kahf Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --f-ed:       'Instrument Serif', Georgia, serif;   /* editorial caption */
 
   --r:      12px;
@@ -79,6 +79,12 @@ html[data-theme="ink"] {
   --line-2:   rgba(247,246,241,.30);
   --yellow-dark: var(--yellow);
 }
+
+/* Kahf Sans (dari brand Kahf) untuk body copy & sub-headline. Hanya punya
+   Regular & Bold; tanda baca yang tidak ada di font (· ’ “ ” …) otomatis
+   jatuh ke Plus Jakarta Sans. */
+@font-face { font-family: 'Kahf Sans'; src: url('assets/fonts/KahfSans-Regular.woff2') format('woff2'); font-weight: 100 550; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Kahf Sans'; src: url('assets/fonts/KahfSans-Bold.woff2') format('woff2'); font-weight: 551 1000; font-style: normal; font-display: swap; }
 
 /* ---------- 2. RESET ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -1229,6 +1235,190 @@ ul { list-style: none; }
 .pgr__media.fit .pm__img { background: #fff; }
 .pgr__media.fit .pm img { object-fit: contain; }
 .pmv__doc.tall { width: min(560px, 92vw); }
+
+/* ---------- 12d. TATA LETAK MELAYANG + LATEST DROP (v33) ---------- */
+/* panggung pager selalu setinggi penuh; pita judul modal (--hd) menumpang di
+   atasnya. Halaman sorotan biasa digeser turun sebesar --hd, halaman Latest
+   memakai seluruh tinggi. Karena tingginya tetap, tidak ada lompatan ukuran. */
+.xpp__box.pgm { --hd: 96px; }
+.xpp__box.pgm .xpp__pager { margin-top: calc(-1 * var(--hd)); }
+.xpp__box.pgm .xpp__head, .xpp__box.pgm h3, .xpp__box.pgm .xpp__role { position: relative; z-index: 7; transition: opacity .4s ease, visibility .4s; }
+.xpp__box.pgm.is-lt .xpp__head, .xpp__box.pgm.is-lt h3, .xpp__box.pgm.is-lt .xpp__role { opacity: 0; visibility: hidden; }
+.pgr__pg { top: calc(var(--hd) * .935 + 6.5%); height: calc(87% - var(--hd) * .87); }
+.pgr__pg.pgr__pg--lt { top: 0; height: 100%; }
+.pgr__up { top: var(--hd); }
+.pgr__rail { top: calc(50% + var(--hd) / 2); }
+/* sorotan biasa: halaman yang mengintip tidak boleh naik ke pita judul */
+.xpp__box.pgm:not(.is-lt) .pgr { clip-path: inset(calc(var(--hd) - 2px) -80px 0 -80px); }
+
+.pgr__pg { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+@media (min-width: 761px) { .pgr__in { grid-template-columns: minmax(230px, 27%) minmax(0, 1fr); padding: .4rem .2rem .4rem 0; } }
+.pgr__txt {
+  background: var(--paper-2); border: var(--frame); border-radius: var(--r-lg);
+  padding: clamp(.9rem, 1.6vw, 1.2rem); box-shadow: 0 22px 44px -26px rgba(22,24,31,.5);
+  align-self: start; max-height: 100%;
+}
+.pgr__gal { overflow: visible; }
+.pgr__media { padding: .6rem .5rem .9rem .4rem; }
+.pm__img { box-shadow: 3px 3px 0 var(--ink), 0 18px 30px -18px rgba(22,24,31,.55); }
+/* sorotan biasa: diam; hanya membesar-mengecil pelan saat disentuh kursor */
+.pm:hover .pm__img { animation: breathe 2.8s ease-in-out infinite; box-shadow: 5px 6px 0 var(--blue), 0 22px 34px -18px rgba(22,24,31,.6); }
+@keyframes breathe { 0%,100% { scale: 1; } 50% { scale: 1.035; } }
+
+/* ---- FRESH SEAL (komponen penanda baru, bisa dipakai ulang) ---- */
+.fresh { display: inline-flex; align-items: center; gap: .55rem; flex-wrap: nowrap; white-space: nowrap; font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.fresh b { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .6rem .28rem; border-radius: 6px; background: #FFE36B; color: #16181F; font-weight: 800; letter-spacing: .12em; }
+.fresh b i { width: 6px; height: 6px; border-radius: 50%; background: #E5432F; animation: freshDot 2.4s ease-in-out infinite; }
+.fresh small { font-size: inherit; color: rgba(255,255,255,.45); padding-left: .55rem; border-left: 1px solid rgba(255,255,255,.2); }
+@keyframes freshDot { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.fresh--xs { position: absolute; top: -8px; right: 6px; padding: .05rem .32rem; border-radius: 4px; font-size: .48rem; letter-spacing: .1em; line-height: 1.5;
+  background: #FFE36B; color: #16181F; border: 1.5px solid #16181F; }
+.pgr__grp button { position: relative; }
+.pgr__grp:has(.fresh--xs) { padding-top: 9px; }
+
+/* ---- Latest drop: panggung gelap ---- */
+.xpp__box.pgm { transition: background-color .55s ease, border-color .55s ease, box-shadow .55s ease; }
+.xpp__box.pgm.is-lt { background-color: transparent; border-color: transparent; box-shadow: none; }
+.xpp__box.pgm.is-lt::before { opacity: 0; }
+.xpp { transition: opacity .3s var(--ease) .06s, background-color .55s ease; }
+/* gelap tapi tembus: situs di belakang masih samar terlihat */
+.xpp:has(.is-lt) { background-color: rgba(8,9,13,.86); backdrop-filter: blur(10px) saturate(.7); -webkit-backdrop-filter: blur(10px) saturate(.7); }
+.is-lt .xpp__count { color: rgba(255,255,255,.5); }
+.is-lt .xpp__foot { border-top-color: rgba(255,255,255,.14); }
+.is-lt .pgr__rail button { border-color: rgba(255,255,255,.75); }
+
+.pgr__pg--lt { overflow: visible; }
+.lt {
+  position: relative; height: 100%; color: #fff;
+  display: grid; grid-template-columns: minmax(210px, .95fr) minmax(0, 3.2fr) minmax(140px, .65fr);
+  column-gap: clamp(1rem, 2.2vw, 2rem); padding: .2rem 2.6rem 3rem 0;
+}
+.lt__info { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-width: 0; min-height: 0; }
+.lt__top { display: grid; gap: 1.1rem; justify-items: start; align-content: start; }
+/* blok konteks — untuk BYON GP bergaya "tale of the tape" kartu tarung.
+   Setiap latest drop berikutnya bisa membawa tape & tema sendiri. */
+.lt__tape { display: grid; width: 100%; border-top: 1px solid rgba(255,255,255,.14); }
+.lt__tape div { display: grid; grid-template-columns: 5.2rem 1fr; gap: .6rem; padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.1); align-items: baseline; }
+.lt__tape dt { font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.lt__tape dd { font-size: .8rem; font-weight: 700; color: #fff; line-height: 1.3; }
+.lt--fight .lt__tape { position: relative; padding-left: .85rem; }
+.lt--fight .lt__tape::before, .lt--fight .lt__tape::after { content: ""; position: absolute; left: 0; width: 3px; border-radius: 2px; }
+.lt--fight .lt__tape::before { top: 0; height: 50%; background: #E5432F; }      /* sudut merah */
+.lt--fight .lt__tape::after { bottom: 0; height: 50%; background: var(--blue); } /* sudut biru */
+.lt__org { font-size: .64rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.lt__info h4 { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.45rem, 2.4vw, 2.1rem); letter-spacing: -.04em; line-height: 1.02; margin-top: .3rem; }
+.lt__venue { font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFE36B; margin-top: .45rem; }
+.lt__txt { display: grid; gap: .35rem; padding-top: .9rem; border-top: 1px solid rgba(255,255,255,.16); min-height: 0; }
+.lt__txt b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+.lt__txt span { font-size: .8rem; color: rgba(255,255,255,.72); line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+
+.lt__deck { position: relative; min-width: 0; min-height: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lt__deck.dragging { cursor: grabbing; }
+.lt__c {
+  position: absolute; left: 50%; top: 50%; cursor: pointer; outline: none;
+  transform: translate(-50%, -50%) translate(var(--x, 0px), var(--y, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+  transition: transform .7s cubic-bezier(.2,.9,.25,1.06), opacity .5s ease, width .5s ease, height .5s ease;
+}
+.lt__deck.dragging .lt__c { transition: none; cursor: grabbing; }
+.lt__c[data-slot="0"] { cursor: zoom-in; }
+.lt__img {
+  position: absolute; inset: 0; overflow: hidden; background: #12141c; border-radius: 20px;
+  border: 2px solid rgba(255,255,255,.8); box-shadow: 0 34px 60px -22px rgba(0,0,0,.85);
+  animation: ltSway 7s ease-in-out infinite;     /* gerak diam hanya di Latest drop */
+}
+.lt__c:nth-child(2n) .lt__img { animation-delay: -2.4s; animation-duration: 8s; }
+.lt__c:nth-child(3n) .lt__img { animation-delay: -4.6s; }
+.lt__c[data-slot="0"] .lt__img { border-color: #fff; box-shadow: 6px 6px 0 #FFE36B, 0 44px 80px -24px rgba(0,0,0,.9); }
+.lt__c:hover .lt__img, .lt__c:focus-visible .lt__img { animation: breathe 2.8s ease-in-out infinite; }
+.lt__deck.dragging .lt__img { animation: none; }
+@keyframes ltSway { 0%,100% { translate: 0 0; rotate: 0deg; } 33% { translate: 0 -5px; rotate: .5deg; } 66% { translate: 0 3px; rotate: -.4deg; } }
+.lt__img video, .lt__img img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.lt__c .pm__badge { font-size: .55rem; }
+.lt__snd {
+  position: absolute; right: .6rem; top: .6rem; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(22,24,31,.72); color: #fff; border: 1.5px solid rgba(255,255,255,.8);
+  cursor: pointer; transition: background .2s, scale .2s var(--pop); opacity: 0; pointer-events: none;
+}
+.lt__snd svg { width: 17px; height: 17px; }
+.lt__c[data-slot="0"] .lt__snd { opacity: 1; pointer-events: auto; }
+.lt__snd:hover { background: var(--blue); scale: 1.08; }
+
+.lt__side { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-start; gap: .8rem; padding-top: 3.4rem; min-height: 0; }
+.lt__side .lt__ctl { margin-top: auto; }
+.lt__round { display: grid; justify-items: end; line-height: 1; }
+.lt__round small { font-size: .6rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.lt__round b { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.4rem, 4.6vw, 3.8rem); letter-spacing: -.05em; color: #FFE36B; margin: .15rem 0; }
+.lt__ctl { display: flex; align-items: center; gap: .5rem; }
+.lt__b { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer;
+  height: 40px; min-width: 40px; padding: 0 .7rem; border-radius: 100px; border: 2px solid #16181F;
+  background: #fff; color: #16181F; box-shadow: 3px 3px 0 #FFE36B; transition: transform .2s var(--pop); }
+.lt__b svg { width: 16px; height: 16px; }
+.lt__b--go { background: #FFE36B; box-shadow: 3px 3px 0 #E5432F; padding: 0 1rem; }
+.lt__b:hover { transform: translate(-1px,-2px); }
+.lt__hint { display: flex; align-items: center; gap: .45rem; font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); text-align: right; }
+.lt__hint i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); position: relative; animation: hintSwipe 2.2s ease-in-out infinite; }
+@keyframes hintSwipe { 0%,100% { translate: 6px 0; } 50% { translate: -6px 0; } }
+
+@media (max-width: 760px) {
+  .pgr__in { padding: .2rem 0; }
+  .pgr__txt { padding: .75rem .85rem; max-height: 34vh; }
+  .pgr__pg { top: calc(var(--hd) * .94 + 6%); height: calc(88% - var(--hd) * .88); }
+  .lt { grid-template-columns: 1fr auto; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: .6rem; column-gap: .6rem; padding: 0 0 2.8rem; }
+  .lt__info { display: contents; }
+  .lt__top { grid-column: 1; grid-row: 1; }
+  .lt__top { grid-template-columns: 1fr; gap: .45rem; }
+  .lt__tape, .fresh small { display: none; }
+  .lt__info h4 { font-size: 1.2rem; }
+  .lt__venue { display: none; }
+  .lt__side { display: contents; }
+  .lt__round { grid-column: 2; grid-row: 1; padding-top: 3.9rem; }
+  .lt__round b { font-size: 1.9rem; }
+  .lt__deck { grid-column: 1 / -1; grid-row: 2; }
+  .lt__txt { grid-column: 1; grid-row: 3; border: 0; padding: 0; gap: .15rem; }
+  .lt__txt b { font-size: .98rem; }
+  .lt__txt span { -webkit-line-clamp: 2; font-size: .74rem; }
+  .lt__ctl { grid-column: 2; grid-row: 3; align-self: start; }
+  .lt__hint { display: none; }
+  .lt__b { height: 36px; min-width: 36px; }
+}
+.pgr.rm .pm, .pgr.rm .lt__img, .pgr.rm .fresh b i { animation: none !important; }
+
+/* ---- mode gelap (ink): tombol & label tetap kontras ---- */
+.pm__badge { color: #16181F; border-color: #16181F; }
+.pm--tiktok .pm__badge { color: #fff; }
+.pgr__gn { color: #16181F; border-color: #16181F; }
+.pgr__k, .lt__k { color: #16181F; }
+html[data-theme="ink"] .pgr__k { border-color: #16181F; }
+html[data-theme="ink"] .pgr__grp button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+html[data-theme="ink"] .pgr__grp button.on i { background: var(--yellow); color: #16181F; }
+html[data-theme="ink"] .pgr__grp button i { color: var(--ink); }
+html[data-theme="ink"] .pm__img { box-shadow: 3px 3px 0 rgba(247,246,241,.55), 0 18px 30px -18px rgba(0,0,0,.7); }
+html[data-theme="ink"] .pgr__txt { box-shadow: 0 22px 44px -26px rgba(0,0,0,.8); }
+
+/* label KOL / talent: kecil di sudut kiri bawah, tidak menutupi wajah */
+.pm__ft { position: absolute; left: .45rem; bottom: .45rem; max-width: calc(100% - 3.4rem); display: inline-flex; align-items: center; gap: .3rem;
+  font-size: .6rem; font-weight: 800; letter-spacing: .02em; line-height: 1.2; color: #16181F; background: rgba(255,255,255,.94);
+  border: 1.4px solid #16181F; border-radius: 100px; padding: .16rem .5rem .16rem .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm__ft i { font-style: normal; font-size: .52rem; font-weight: 800; background: #FFE36B; border-radius: 100px; padding: .06rem .3rem; flex: none; }
+.lt__c .pm__ft { left: .7rem; bottom: .7rem; font-size: .68rem; }
+.lt__c:not([data-slot="0"]) .pm__ft { opacity: 0; }
+
+/* penampil: video gagal dimuat */
+.pmv__fail { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.6rem); align-items: center; max-width: min(1040px, 94vw); color: #fff; }
+.pmv__failimg { position: relative; display: block; border-radius: 18px; overflow: hidden; border: 2px dashed rgba(255,255,255,.55); }
+.pmv__failimg img { height: min(76vh, 680px); width: auto; max-width: 46vw; object-fit: cover; display: block; filter: grayscale(1) brightness(.45) blur(1.5px); }
+.pmv__failimg i { position: absolute; left: 50%; top: 45%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(229,67,47,.92); color: #fff; border: 2px solid #fff; }
+.pmv__failimg i svg { width: 38px; height: 38px; }
+.pmv__failimg em { position: absolute; left: 0; right: 0; bottom: .7rem; text-align: center; font-style: normal; font-size: .62rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.pmv__fail small { display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFE36B; margin-bottom: .35rem; }
+.pmv__fail b { display: block; font-family: var(--f-display); font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -.03em; line-height: 1.1; }
+.pmv__fail span { display: block; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.72); margin: .5rem 0 1.2rem; max-width: 44ch; }
+.pmv__failimg em { font-size: .72rem !important; bottom: 1rem !important; }
+@media (max-width: 640px) { .pmv__fail { grid-template-columns: 1fr; justify-items: center; text-align: center; } .pmv__failimg img { height: 52vh; max-width: 80vw; } .pmv__fail span { margin-inline: auto; } }
+
 /* ---- penampil media ---- */
 .pmv {
   position: fixed; inset: 0; z-index: 20; display: none;
@@ -2679,8 +2869,6 @@ html.theming *::after {
     <div class="pmv__bar">
       <span class="pmv__n" id="pmvN"></span>
       <b class="pmv__t" id="pmvT"></b>
-      <a class="pmv__open" id="pmvOpen" href="#" target="_blank" rel="noopener">Open original
-        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       <button class="ico pmv__x" id="pmvX" type="button" aria-label="Close media">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -2734,7 +2922,7 @@ const PROFILE = {
 
   /* diselaraskan dengan CV terbaru (November 2026) — kata per kata */
   summary:
-    "Media Production graduate from Universitas Indonesia with hands-on experience in social media management, brand campaigns, and live production. At ParagonCorp, produced 71 short-form videos and wrote 9+ campaign briefs for Kahf across TikTok and Instagram, alongside on-ground activations and talent-led content. At MAP Active, owned the social media workstream and KOL management for Sports Station and Planet Sports Asia. Built on this through live broadcast and event coordination for international golf tournaments at OB Golf and Transvision. Seeking a Social Media Management role to turn campaign briefs into content that performs.",
+    "Media Production graduate from Universitas Indonesia with hands-on experience in social media management, brand campaigns, and live production. At ParagonCorp, produced 75 short-form videos and wrote 10+ campaign briefs for Kahf across TikTok and Instagram, alongside on-ground activations and talent-led content. At MAP Active, owned the social media workstream and KOL management for Sports Station and Planet Sports Asia. Built on this through live broadcast and event coordination for international golf tournaments at OB Golf and Transvision. Seeking a Social Media Management role to turn campaign briefs into content that performs.",
 };
 
 /* tiga label di sekitar foto — pengganti badge IPK / 7M views */
@@ -2837,7 +3025,7 @@ const EXPERIENCE = [
   {
     org: "ParagonCorp",
     shape: "phone",
-    img: "assets/img/xp/paragon.webp",
+    img: "assets/img/xp/paragon_kahf.webp",
     role: "Social Media Management Intern, Kahf",
     period: "Sep 2026 — Present",
     tag: "Current",
@@ -2846,8 +3034,8 @@ const EXPERIENCE = [
     /* `points` tetap ada (dipakai bila pager dimatikan); `pager` = empat halaman
        sorotan yang dibuka bertumpuk secara vertikal. Teks tiap halaman sama
        persis dengan poin di CV. */
-    points: ["Produced and shipped <b>71 short form videos</b> for @kahfeveryday on TikTok from October to December 2026, driving conversion and brand affinity across <b>11.11 and 12.12</b> (1 to 12 Dec) LIVE pushes, the <b>Kahf Motion Series</b> launch, and talent led series featuring <b>Kahf x BYON, Cellos, and Rafii Cogan</b>.", "Authored <b>9+ structured campaign briefs</b> translating commercial and brand partnership goals, including <b>Super Brand Day, 12.12 Banjir Giveaway, and Brightspot 2026</b> (Santalscape x Ali Radio), into clear creator and production guidelines.", "Directed on site content production across <b>5 brand activations</b> (IMX 2026, Brightspot 2026, Kahf x BYON, Shake Out Run, and Gaikindo Auto Week) and managed on set talent interviews, including <b>Indra Priawan</b> for the Festive campaign.", "Delivered Instagram Story assets across <b>9 promotional pushes</b> for 11.11 and 12.12 (1 to 12 Dec), alongside modern trade retail feed concepts (<b>Bigbet</b> for Alfamart, Indomaret, and Alfamidi) and Business As Usual (BAU) feed briefs for <b>Sunscreen Acne Calming</b> and Deodorant Antiperspirant Invisible Care."],
-    pager: [{"kicker": "Short-form video production", "title": "71 TikTok videos, Oct–Dec 2026", "text": "Produced and shipped <b>71 short form videos</b> for @kahfeveryday on TikTok from October to December 2026, driving conversion and brand affinity across <b>11.11 and 12.12</b> (1 to 12 Dec) LIVE pushes, the <b>Kahf Motion Series</b> launch, and talent led series featuring <b>Kahf x BYON, Cellos, and Rafii Cogan</b>.", "groups": [{"name": "On-ground interviews", "count": 12, "media": [{"kind": "video", "label": "Brightspot 2026 · Andreas", "img": "assets/img/kahf/v_bs1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/bs1.mp4", "url": "https://drive.google.com/file/d/1RnrU-DCGjvGslQkZAGuqTA1MrRmmOYmU/view"}, {"kind": "video", "label": "Gaikindo Auto Week", "img": "assets/img/kahf/v_gaw1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw1.mp4", "url": "https://drive.google.com/file/d/1gekvtfHANDDjLsY9L0nPNFnUGm9NmYrl/view"}, {"kind": "video", "label": "Indra Priawan · Festive", "img": "assets/img/kahf/v_in1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in1.mp4", "url": "https://drive.google.com/file/d/1ETTMY4PwqUf4xZSmkD__UkAjEVVTsBM9/view"}, {"kind": "video", "label": "IMX 2026", "img": "assets/img/kahf/imx_v1.webp", "w": 720, "h": 1280, "src": "assets/video/kahf-imx_v1.mp4", "url": "https://drive.google.com/file/d/16yQUA67bHgsGrr1MhZaYgTx7zAa5DZie/view"}]}, {"name": "Motion Series · Shopee", "count": 5, "media": [{"kind": "video", "label": "Bedah gesekan", "img": "assets/img/kahf/v_m1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/m1.mp4", "url": "https://drive.google.com/file/d/1B5S839uJvofz4iuAFJ_GIgt0GXH2h1Td/view"}, {"kind": "video", "label": "Pit stop muka", "img": "assets/img/kahf/v_m2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/m2.mp4", "url": "https://drive.google.com/file/d/1k-d4gUbfC7b4mSncgdC64o_6d3QG9FDh/view"}, {"kind": "video", "label": "Isi tas olahraga", "img": "assets/img/kahf/v_m3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/m3.mp4", "url": "https://drive.google.com/file/d/169vi4Yd66PAAZyv04FgnElqhlh5UbcQv/view"}]}, {"name": "12.12 Banjir Giveaway", "count": 10, "media": [{"kind": "video", "label": "Menuju 12.12", "img": "assets/img/kahf/v_g3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/g3.mp4", "url": "https://drive.google.com/file/d/1uKl0wHiKRFF1U4Hxgu7tY-iCPuFOQQIp/view"}, {"kind": "video", "label": "Kalender hadiah", "img": "assets/img/kahf/v_g2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/g2.mp4", "url": "https://drive.google.com/file/d/1aTH1r-abOz-uliEc61ykrCvRcoLPJXvB/view"}, {"kind": "video", "label": "Catet tanggalnya", "img": "assets/img/kahf/v_g1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/g1.mp4", "url": "https://drive.google.com/file/d/1D92TRzgZFCUa8K7UOrKzhtqe3i5y5Qh3/view"}]}, {"name": "Kahf x BYON Q&A", "count": 14, "media": [{"kind": "video", "label": "King Haris × KKCal · brotherhood", "img": "assets/img/kahf/v_b3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/b3.mp4", "url": "https://drive.google.com/file/d/1kvywZBuK-7ql9Z6UD6RTFZHCb5f9r74J/view"}, {"kind": "video", "label": "King Haris · face wash", "img": "assets/img/kahf/v_b1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/b1.mp4", "url": "https://drive.google.com/file/d/1HLIheuYcmPIrJpyqL4HdCDhmDCLhwf2r/view"}, {"kind": "video", "label": "King Haris · deodorant", "img": "assets/img/kahf/v_b4.webp", "w": 540, "h": 960, "src": "assets/video/kahf/b4.mp4", "url": "https://drive.google.com/file/d/11rhboedfPiPjYkmNeH3jsn4gpf05A8AN/view"}, {"kind": "video", "label": "KKCal · face wash", "img": "assets/img/kahf/v_b2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/b2.mp4", "url": "https://drive.google.com/file/d/10oHNa39DtgpIn7xnNEcM901CIaPATchm/view"}]}, {"name": "11.11 LIVE · Cellos & Rafii", "count": 13, "media": [{"kind": "video", "label": "Satu jadi tiga", "img": "assets/img/kahf/v_l4.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l4.mp4", "url": "https://drive.google.com/file/d/1RNoQ5wv1YqyyC1VHax9srm_r3idfLfzw/view"}, {"kind": "video", "label": "Pak Bos BYON datang", "img": "assets/img/kahf/v_l1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l1.mp4", "url": "https://drive.google.com/file/d/1IZCTCwHy4s7il3gASoGjZOUW5h0kNpmO/view"}, {"kind": "video", "label": "Tebak harga ordal", "img": "assets/img/kahf/v_l2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l2.mp4", "url": "https://drive.google.com/file/d/1g1dsaNuyCoV6VgzJzMshQkvwyDk43NRC/view"}, {"kind": "video", "label": "3 alasan", "img": "assets/img/kahf/v_l3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l3.mp4", "url": "https://drive.google.com/file/d/18LwQm6To9EQyXBF_oJDRabCcOk5Y-LG5/view"}]}, {"name": "E-commerce promo", "count": 17, "media": [{"kind": "video", "label": "Promo 5", "img": "assets/img/kahf/v_ec3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/ec3.mp4", "url": "https://drive.google.com/file/d/114XtbxbEbU5WEC6BgRKJF3mT7og4jOOL/view"}, {"kind": "video", "label": "Promo 3", "img": "assets/img/kahf/v_ec2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/ec2.mp4", "url": "https://drive.google.com/file/d/1ZOZHhmFxsmxO5C0_6GurXZrlY4ANrFUl/view"}, {"kind": "video", "label": "Promo 1 · Triple Pack FW", "img": "assets/img/kahf/v_ec1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/ec1.mp4", "url": "https://drive.google.com/file/d/1k7tVpu8jtsJt4rrJFOtUYJjwVhnGUGsO/view"}]}]}, {"kicker": "Campaign briefing", "title": "9+ briefs behind the shoots", "layout": "fit", "text": "Authored <b>9+ structured campaign briefs</b> translating commercial and brand partnership goals, including <b>Super Brand Day, 12.12 Banjir Giveaway, and Brightspot 2026</b> (Santalscape x Ali Radio), into clear creator and production guidelines.", "groups": [{"name": "Campaign briefs", "media": [{"kind": "brief", "label": "Brightspot 2026 · Santalscape x Ali Radio", "img": "assets/img/briefs/bright-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/bright-p01.webp", "assets/img/briefs/bright-p02.webp"], "url": "https://drive.google.com/file/d/1-IEeXNEp0laIz0NuziA0XJbeaOhwl7Gt/view"}, {"kind": "brief", "label": "12.12 Banjir Giveaway", "img": "assets/img/briefs/banjir-cover.webp", "w": 1024, "h": 576, "pages": ["assets/img/briefs/banjir-cover.webp", "assets/img/briefs/banjir-02.webp"], "url": "https://drive.google.com/file/d/1deYWFLv7w3BrlPGaLiKt9lMYGd7qAD6r/view"}, {"kind": "brief", "label": "Super Brand Day · 11.11 LIVE", "img": "assets/img/briefs/sbd-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/sbd-p01.webp", "assets/img/briefs/sbd-p02.webp", "assets/img/briefs/sbd-p06.webp", "assets/img/briefs/sbd-p07.webp", "assets/img/briefs/sbd-p10.webp"], "url": "https://drive.google.com/file/d/1HhpzlsQ204rAT_GH08gv285DydHN4h14/view"}]}, {"name": "Launch & talent briefs", "media": [{"kind": "brief", "label": "Motion Series · Shopee launch", "img": "assets/img/briefs/motion-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/motion-p01.webp", "assets/img/briefs/motion-p02.webp"], "url": "https://drive.google.com/file/d/1e8-l6BSqMyzjjdg4GbMAFycLpvzq0yya/view"}, {"kind": "brief", "label": "Kahf x BYON · fighter Q&A", "img": "assets/img/briefs/byonqa-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/byonqa-p01.webp", "assets/img/briefs/byonqa-p02.webp", "assets/img/briefs/byonqa-p05.webp", "assets/img/briefs/byonqa-p12.webp"], "url": "https://drive.google.com/file/d/1icGyhZvQ7QrBQ-C8_ffq_7OXnxkE32gm/view"}]}, {"name": "Content & creator briefs", "media": [{"kind": "brief", "label": "E-commerce promo · TikTok", "img": "assets/img/briefs/ecomm-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/ecomm-p01.webp", "assets/img/briefs/ecomm-p02.webp"], "url": "https://drive.google.com/file/d/15KaGbCyGkaThs6fJA30FT-E69woOCjyn/view"}, {"kind": "brief", "label": "Bigbet · content creator brief", "img": "assets/img/briefs/bigbetcc-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/bigbetcc-p01.webp", "assets/img/briefs/bigbetcc-p02.webp", "assets/img/briefs/bigbetcc-p06.webp", "assets/img/briefs/bigbetcc-p11.webp"], "url": "https://drive.google.com/file/d/1IkBbsYcspFQRGCm9VoGAO_VS7q9B5E_7/view"}, {"kind": "brief", "label": "Deodorant Invisible Care · Indomaret", "img": "assets/img/briefs/deo-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/deo-p01.webp", "assets/img/briefs/deo-p02.webp"], "url": "https://drive.google.com/file/d/1GtVbySuNJIt58l_TAvZtA4ZDgIUCtv_t/view"}]}]}, {"kicker": "On-ground activations", "title": "Five brand activations, on site", "text": "Directed on site content production across <b>5 brand activations</b> (IMX 2026, Brightspot 2026, Kahf x BYON, Shake Out Run, and Gaikindo Auto Week) and managed on set talent interviews, including <b>Indra Priawan</b> for the Festive campaign.", "groups": [{"name": "IMX 2026", "media": [{"kind": "video", "label": "Tanya Kahf Bro — car care", "img": "assets/img/kahf/imx_v1.webp", "w": 720, "h": 1280, "src": "assets/video/kahf-imx_v1.mp4", "url": "https://drive.google.com/file/d/16yQUA67bHgsGrr1MhZaYgTx7zAa5DZie/view"}, {"kind": "video", "label": "Tanya Kahf Bro — heat in the car", "img": "assets/img/kahf/imx_v2.webp", "w": 720, "h": 1280, "src": "assets/video/kahf-imx_v2.mp4", "url": "https://drive.google.com/file/d/1cHI7U_l5OhWddjpRDFO8Na_WeQU3wNZj/view"}, {"kind": "photo", "label": "Kahf livery car", "img": "assets/img/kahf/imx_p1.webp", "w": 1600, "h": 1200}, {"kind": "photo", "label": "On the IMX floor", "img": "assets/img/kahf/imx_p2.webp", "w": 1200, "h": 1600}, {"kind": "photo", "label": "Booth display", "img": "assets/img/kahf/imx_p3.webp", "w": 900, "h": 1600}]}, {"name": "Brightspot 2026", "media": [{"kind": "video", "label": "Andreas · interview", "img": "assets/img/kahf/v_bs1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/bs1.mp4", "url": "https://drive.google.com/file/d/1RnrU-DCGjvGslQkZAGuqTA1MrRmmOYmU/view"}]}, {"name": "Kahf x BYON", "media": [{"kind": "photo", "label": "KKCal · face wash", "img": "assets/img/kahf/byon_kkcal.webp", "w": 900, "h": 1600}, {"kind": "photo", "label": "King Haris · deodorant", "img": "assets/img/kahf/byon_haris.webp", "w": 900, "h": 1600}, {"kind": "photo", "label": "King Haris & KKCal", "img": "assets/img/kahf/byon_both.webp", "w": 900, "h": 1600}, {"kind": "photo", "label": "Face wash feature", "img": "assets/img/kahf/byon_adt.webp", "w": 900, "h": 1600}]}, {"name": "Shake Out Run", "media": [{"kind": "photo", "label": "Shake-out run", "img": "assets/img/kahf/sor_p1.webp", "w": 1200, "h": 1600}, {"kind": "photo", "label": "Shooting content on site", "img": "assets/img/kahf/sor_p2.webp", "w": 1200, "h": 1600}]}, {"name": "Gaikindo Auto Week", "media": [{"kind": "video", "label": "Hydra Aquagel", "img": "assets/img/kahf/v_gaw1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw1.mp4", "url": "https://drive.google.com/file/d/1gekvtfHANDDjLsY9L0nPNFnUGm9NmYrl/view"}, {"kind": "video", "label": "Sunscreen", "img": "assets/img/kahf/v_gaw2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw2.mp4", "url": "https://drive.google.com/file/d/1lOsGQvSizxKYWRRpKWZmsftYY7pEAvhD/view"}, {"kind": "video", "label": "Deodorant", "img": "assets/img/kahf/v_gaw3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw3.mp4", "url": "https://drive.google.com/file/d/1QRC2_JYbk09-DsxNxOqQbdctxL94JTKl/view"}]}, {"name": "Festive · Indra Priawan", "media": [{"kind": "video", "label": "Interview · values", "img": "assets/img/kahf/v_in1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in1.mp4", "url": "https://drive.google.com/file/d/1ETTMY4PwqUf4xZSmkD__UkAjEVVTsBM9/view"}, {"kind": "video", "label": "Top 3 products", "img": "assets/img/kahf/v_in2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in2.mp4", "url": "https://drive.google.com/file/d/15ZHHHU7SBlD0vb2o9bJznz-gdLlyxHYP/view"}, {"kind": "video", "label": "Sensitive-skin routine", "img": "assets/img/kahf/v_in3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in3.mp4", "url": "https://drive.google.com/file/d/1HrSfKQGdEYbIiQU575A0pAEdxNydbeFU/view"}, {"kind": "video", "label": "Deodorant Invisible Care", "img": "assets/img/kahf/v_in4.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in4.mp4", "url": "https://drive.google.com/file/d/12aTt7mOA10XsTpKyuZoBzgDYmHBAuagb/view"}]}]}, {"kicker": "Instagram", "title": "Stories, retail feeds & BAU briefs", "layout": "fit", "text": "Delivered Instagram Story assets across <b>9 promotional pushes</b> for 11.11 and 12.12 (1 to 12 Dec), alongside modern trade retail feed concepts (<b>Bigbet</b> for Alfamart, Indomaret, and Alfamidi) and Business As Usual (BAU) feed briefs for <b>Sunscreen Acne Calming</b> and Deodorant Antiperspirant Invisible Care.", "groups": [{"name": "Bigbet · modern trade feeds", "media": [{"kind": "image", "label": "Series · “Kalo … bisa ngomong”", "img": "assets/img/kahf/frame_bigbet.webp", "w": 2208, "h": 960, "pages": ["assets/img/kahf/bb1.webp", "assets/img/kahf/bb2.webp", "assets/img/kahf/bb3.webp"]}, {"kind": "brief", "label": "Bigbet · feeds concept deck", "img": "assets/img/briefs/bigbetfc-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/bigbetfc-p01.webp", "assets/img/briefs/bigbetfc-p02.webp", "assets/img/briefs/bigbetfc-p06.webp"], "url": "https://docs.google.com/presentation/d/1yxP1ce10f7kizjKRtGSlJKvo9uDfBCOT/edit"}]}, {"name": "BAU · Sunscreen Acne Calming", "media": [{"kind": "image", "label": "Carousel 1 · Panasnya ngejar muka · 2 slides", "img": "assets/img/kahf/car1.webp", "w": 1460, "h": 960, "pages": ["assets/img/kahf/ss1.webp", "assets/img/kahf/ss2.webp"]}, {"kind": "image", "label": "Carousel 2 · Seharian depan laptop · 3 slides", "img": "assets/img/kahf/car2.webp", "w": 2200, "h": 960, "pages": ["assets/img/kahf/ss3.webp", "assets/img/kahf/ss4.webp", "assets/img/kahf/ss5.webp"]}, {"kind": "image", "label": "Carousel 3 · Rute akhirnya lancar · 2 slides", "img": "assets/img/kahf/car3.webp", "w": 1460, "h": 960, "pages": ["assets/img/kahf/ss6.webp", "assets/img/kahf/ss7.webp"]}, {"kind": "brief", "label": "Sunscreen · feeds concept deck", "img": "assets/img/briefs/sunep-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/sunep-p01.webp", "assets/img/briefs/sunep-p02.webp", "assets/img/briefs/sunep-p06.webp"], "url": "https://drive.google.com/file/d/1V40FQT6Oi2Q9el8TgUkxl9k1c-G2g129/view"}]}]}],
+    points: ["Produced and shipped <b>75 short form videos</b> for Kahf from October to December 2026, driving conversion and brand affinity across <b>11.11 and 12.12</b> (1 to 12 Dec) LIVE pushes, the <b>Kahf Motion Series</b> launch, the <b>BYON Grand Prix</b> booth, and talent led series featuring <b>BYON GP fighters, Cellos, and Rafii Cogan</b>.", "Authored <b>10+ structured campaign briefs</b> translating commercial and brand partnership goals, including <b>BYON Grand Prix 2026, Super Brand Day, 12.12 Banjir Giveaway, and Brightspot 2026</b> (Santalscape x Ali Radio), into clear creator and production guidelines.", "Directed on site content production across <b>6 brand activations</b> (BYON Grand Prix 2026, IMX 2026, Brightspot 2026, BYON GP Fighters Photoshoot, Shake Out Run, and Gaikindo Auto Week) and managed on set talent interviews, including <b>Indra Priawan</b> for the Festive campaign.", "Delivered Instagram Story assets across <b>9 promotional pushes</b> for 11.11 and 12.12 (1 to 12 Dec), alongside modern trade retail feed concepts (<b>Bigbet</b> for Alfamart, Indomaret, and Alfamidi) and Business As Usual (BAU) feed briefs for <b>Sunscreen Acne Calming</b> and Deodorant Antiperspirant Invisible Care."],
+    pager: [{"latest": true, "kicker": "Latest drop", "title": "BYON Grand Prix 2026", "media": [{"kind": "video", "label": "Inside the Kahf Booth", "img": "assets/img/kahf/v_byon_main.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_main.mp4", "url": "https://drive.google.com/file/d/1sBdknOBMscu9M6Xxrm9u3rf5X7ve96Cu/view", "note": "The main promo from the Kahf booth, starring Kahf Face Wash Skin Energizing and Brightening and Antiperspirant Deodorant Extra Dry. From first take to final cut, it never left the venue.", "new": true}, {"kind": "video", "label": "Fresh Face, Fight Night", "img": "assets/img/kahf/v_byon_fw.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_fw.mp4", "url": "https://drive.google.com/file/d/115H_ouE6KpXP7NjUUbo-OL0hiO9_aP_e/view", "note": "A quick booth moment for Kahf Face Wash Skin Energizing and Brightening, the blue one. Captured and cut right there at the booth.", "new": true}, {"kind": "video", "label": "Stay Dry Ringside", "img": "assets/img/kahf/v_byon_deo.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_deo.mp4", "url": "https://drive.google.com/file/d/16EBXmIDbP5Z_M_dc75SvQsGVyJ61Xk8g/view", "note": "Kahf Antiperspirant Deodorant Extra Dry, the black one, gets its own booth spotlight. Filmed and edited at ringside, not back at the office.", "new": true}, {"kind": "video", "label": "Andrew's Booth Skit", "img": "assets/img/kahf/v_byon_andrew.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_andrew.mp4", "url": "https://drive.google.com/file/d/1gNkzCzTuL1KfFu1ackTDciORadDNQye5/view", "note": "Directed a playful on-site skit with KOL Andrew at the Kahf booth during BYON Grand Prix. Designed to keep things light and entertaining while putting Kahf Extra Dry Deodorant front and center.", "new": true, "ft": "Andrew (Michael Klakson)"}, {"kind": "brief", "label": "The Crowd Take Brief", "img": "assets/img/briefs/byongp-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/byongp-p01.webp", "assets/img/briefs/byongp-p02.webp", "assets/img/briefs/byongp-p08.webp", "assets/img/briefs/byongp-p12.webp", "assets/img/briefs/byongp-p18.webp"], "url": "https://drive.google.com/file/d/1CESAErfvbp8Seaa_BHoLvpwTRShLDJe_/view", "note": "Before the cameras rolled: a crowd vox pop brief for Indonesia Arena, with 5 formats from the Kahf booth to fighter predictions.", "new": true}], "org": "ParagonCorp · Kahf", "theme": "fight", "date": "Dec 2026", "tape": [["Venue", "Indonesia Arena"], ["The drop", "4 booth videos + 1 brief"], ["Products", "Face Wash Skin Energizing and Brightening & Antiperspirant Deodorant Extra Dry"], ["Featuring", "KOL Andrew"]]}, {"kicker": "Short-form video production", "title": "75 short-form videos, Oct–Dec 2026", "text": "Produced and shipped <b>75 short form videos</b> for Kahf from October to December 2026, driving conversion and brand affinity across <b>11.11 and 12.12</b> (1 to 12 Dec) LIVE pushes, the <b>Kahf Motion Series</b> launch, the <b>BYON Grand Prix</b> booth, and talent led series featuring <b>BYON GP fighters, Cellos, and Rafii Cogan</b>.", "groups": [{"name": "BYON Grand Prix", "new": true, "count": 4, "media": [{"kind": "video", "label": "Inside the Kahf Booth", "img": "assets/img/kahf/v_byon_main.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_main.mp4", "url": "https://drive.google.com/file/d/1sBdknOBMscu9M6Xxrm9u3rf5X7ve96Cu/view", "note": "The main promo from the Kahf booth, starring Kahf Face Wash Skin Energizing and Brightening and Antiperspirant Deodorant Extra Dry. From first take to final cut, it never left the venue.", "new": true}, {"kind": "video", "label": "Andrew's Booth Skit", "img": "assets/img/kahf/v_byon_andrew.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_andrew.mp4", "url": "https://drive.google.com/file/d/1gNkzCzTuL1KfFu1ackTDciORadDNQye5/view", "note": "Directed a playful on-site skit with KOL Andrew at the Kahf booth during BYON Grand Prix. Designed to keep things light and entertaining while putting Kahf Extra Dry Deodorant front and center.", "new": true, "ft": "Andrew (Michael Klakson)"}, {"kind": "video", "label": "Fresh Face, Fight Night", "img": "assets/img/kahf/v_byon_fw.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_fw.mp4", "url": "https://drive.google.com/file/d/115H_ouE6KpXP7NjUUbo-OL0hiO9_aP_e/view", "note": "A quick booth moment for Kahf Face Wash Skin Energizing and Brightening, the blue one. Captured and cut right there at the booth.", "new": true}, {"kind": "video", "label": "Stay Dry Ringside", "img": "assets/img/kahf/v_byon_deo.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_deo.mp4", "url": "https://drive.google.com/file/d/16EBXmIDbP5Z_M_dc75SvQsGVyJ61Xk8g/view", "note": "Kahf Antiperspirant Deodorant Extra Dry, the black one, gets its own booth spotlight. Filmed and edited at ringside, not back at the office.", "new": true}]}, {"name": "On-ground interviews", "count": 26, "media": [{"kind": "video", "label": "Andreas · Brightspot 2026", "img": "assets/img/kahf/v_bs1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/bs1.mp4", "url": "https://drive.google.com/file/d/1RnrU-DCGjvGslQkZAGuqTA1MrRmmOYmU/view", "ft": "Andreas"}, {"kind": "video", "label": "Indra Priawan · interview", "img": "assets/img/kahf/v_in1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in1.mp4", "url": "https://drive.google.com/file/d/1ETTMY4PwqUf4xZSmkD__UkAjEVVTsBM9/view", "ft": "Indra Priawan"}, {"kind": "video", "label": "Indra Priawan · top 3 products", "img": "assets/img/kahf/v_in2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in2.mp4", "url": "https://drive.google.com/file/d/15ZHHHU7SBlD0vb2o9bJznz-gdLlyxHYP/view", "ft": "Indra Priawan"}, {"kind": "video", "label": "King Haris · face wash", "img": "assets/img/kahf/v_b1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/b1.mp4", "url": "https://drive.google.com/file/d/1HLIheuYcmPIrJpyqL4HdCDhmDCLhwf2r/view", "ft": "King Haris"}, {"kind": "video", "label": "KKCal · face wash", "img": "assets/img/kahf/v_b2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/b2.mp4", "url": "https://drive.google.com/file/d/10oHNa39DtgpIn7xnNEcM901CIaPATchm/view", "ft": "KKCal"}, {"kind": "video", "label": "Visitor · IMX 2026", "img": "assets/img/kahf/imx_v1.webp", "w": 720, "h": 1280, "src": "assets/video/kahf-imx_v1.mp4", "url": "https://drive.google.com/file/d/16yQUA67bHgsGrr1MhZaYgTx7zAa5DZie/view"}]}, {"name": "Motion Series · Shopee", "count": 5, "media": [{"kind": "video", "label": "Bedah gesekan", "img": "assets/img/kahf/v_m1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/m1.mp4", "url": "https://drive.google.com/file/d/1B5S839uJvofz4iuAFJ_GIgt0GXH2h1Td/view"}, {"kind": "video", "label": "Pit stop muka", "img": "assets/img/kahf/v_m2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/m2.mp4", "url": "https://drive.google.com/file/d/1k-d4gUbfC7b4mSncgdC64o_6d3QG9FDh/view"}, {"kind": "video", "label": "Isi tas olahraga", "img": "assets/img/kahf/v_m3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/m3.mp4", "url": "https://drive.google.com/file/d/169vi4Yd66PAAZyv04FgnElqhlh5UbcQv/view"}]}, {"name": "12.12 Banjir Giveaway", "count": 10, "media": [{"kind": "video", "label": "Menuju 12.12", "img": "assets/img/kahf/v_g3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/g3.mp4", "url": "https://drive.google.com/file/d/1uKl0wHiKRFF1U4Hxgu7tY-iCPuFOQQIp/view"}, {"kind": "video", "label": "Kalender hadiah", "img": "assets/img/kahf/v_g2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/g2.mp4", "url": "https://drive.google.com/file/d/1aTH1r-abOz-uliEc61ykrCvRcoLPJXvB/view"}, {"kind": "video", "label": "Catet tanggalnya", "img": "assets/img/kahf/v_g1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/g1.mp4", "url": "https://drive.google.com/file/d/1D92TRzgZFCUa8K7UOrKzhtqe3i5y5Qh3/view"}]}, {"name": "11.11 LIVE · Cellos & Rafii", "count": 13, "media": [{"kind": "video", "label": "Satu jadi tiga", "img": "assets/img/kahf/v_l4.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l4.mp4", "url": "https://drive.google.com/file/d/1RNoQ5wv1YqyyC1VHax9srm_r3idfLfzw/view"}, {"kind": "video", "label": "Pak Bos BYON datang", "img": "assets/img/kahf/v_l1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l1.mp4", "url": "https://drive.google.com/file/d/1IZCTCwHy4s7il3gASoGjZOUW5h0kNpmO/view"}, {"kind": "video", "label": "Tebak harga ordal", "img": "assets/img/kahf/v_l2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l2.mp4", "url": "https://drive.google.com/file/d/1g1dsaNuyCoV6VgzJzMshQkvwyDk43NRC/view"}, {"kind": "video", "label": "3 alasan", "img": "assets/img/kahf/v_l3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/l3.mp4", "url": "https://drive.google.com/file/d/18LwQm6To9EQyXBF_oJDRabCcOk5Y-LG5/view"}]}, {"name": "E-commerce promo", "count": 17, "media": [{"kind": "video", "label": "Promo 5", "img": "assets/img/kahf/v_ec3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/ec3.mp4", "url": "https://drive.google.com/file/d/114XtbxbEbU5WEC6BgRKJF3mT7og4jOOL/view"}, {"kind": "video", "label": "Promo 3", "img": "assets/img/kahf/v_ec2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/ec2.mp4", "url": "https://drive.google.com/file/d/1ZOZHhmFxsmxO5C0_6GurXZrlY4ANrFUl/view"}, {"kind": "video", "label": "Promo 1 · Triple Pack FW", "img": "assets/img/kahf/v_ec1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/ec1.mp4", "url": "https://drive.google.com/file/d/1k7tVpu8jtsJt4rrJFOtUYJjwVhnGUGsO/view"}]}]}, {"kicker": "Campaign briefing", "title": "10+ briefs behind the shoots", "layout": "fit", "text": "Authored <b>10+ structured campaign briefs</b> translating commercial and brand partnership goals, including <b>BYON Grand Prix 2026, Super Brand Day, 12.12 Banjir Giveaway, and Brightspot 2026</b> (Santalscape x Ali Radio), into clear creator and production guidelines.", "groups": [{"name": "Campaign briefs", "media": [{"kind": "brief", "label": "The Crowd Take Brief", "img": "assets/img/briefs/byongp-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/byongp-p01.webp", "assets/img/briefs/byongp-p02.webp", "assets/img/briefs/byongp-p08.webp", "assets/img/briefs/byongp-p12.webp", "assets/img/briefs/byongp-p18.webp"], "url": "https://drive.google.com/file/d/1CESAErfvbp8Seaa_BHoLvpwTRShLDJe_/view", "note": "Before the cameras rolled: a crowd vox pop brief for Indonesia Arena, with 5 formats from the Kahf booth to fighter predictions."}, {"kind": "brief", "label": "Brightspot 2026 · Santalscape x Ali Radio", "img": "assets/img/briefs/bright-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/bright-p01.webp", "assets/img/briefs/bright-p02.webp"], "url": "https://drive.google.com/file/d/1-IEeXNEp0laIz0NuziA0XJbeaOhwl7Gt/view"}, {"kind": "brief", "label": "12.12 Banjir Giveaway", "img": "assets/img/briefs/banjir-cover.webp", "w": 1024, "h": 576, "pages": ["assets/img/briefs/banjir-cover.webp", "assets/img/briefs/banjir-02.webp"], "url": "https://drive.google.com/file/d/1deYWFLv7w3BrlPGaLiKt9lMYGd7qAD6r/view"}, {"kind": "brief", "label": "Super Brand Day · 11.11 LIVE", "img": "assets/img/briefs/sbd-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/sbd-p01.webp", "assets/img/briefs/sbd-p02.webp", "assets/img/briefs/sbd-p06.webp", "assets/img/briefs/sbd-p07.webp", "assets/img/briefs/sbd-p10.webp"], "url": "https://drive.google.com/file/d/1HhpzlsQ204rAT_GH08gv285DydHN4h14/view"}]}, {"name": "Launch & talent briefs", "media": [{"kind": "brief", "label": "Motion Series · Shopee launch", "img": "assets/img/briefs/motion-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/motion-p01.webp", "assets/img/briefs/motion-p02.webp"], "url": "https://drive.google.com/file/d/1e8-l6BSqMyzjjdg4GbMAFycLpvzq0yya/view"}, {"kind": "brief", "label": "BYON GP Fighters · content brief", "img": "assets/img/briefs/byonqa-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/byonqa-p01.webp", "assets/img/briefs/byonqa-p02.webp", "assets/img/briefs/byonqa-p05.webp", "assets/img/briefs/byonqa-p12.webp"], "url": "https://drive.google.com/file/d/1icGyhZvQ7QrBQ-C8_ffq_7OXnxkE32gm/view"}]}, {"name": "Content & creator briefs", "media": [{"kind": "brief", "label": "E-commerce promo · TikTok", "img": "assets/img/briefs/ecomm-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/ecomm-p01.webp", "assets/img/briefs/ecomm-p02.webp"], "url": "https://drive.google.com/file/d/15KaGbCyGkaThs6fJA30FT-E69woOCjyn/view"}, {"kind": "brief", "label": "Bigbet · content creator brief", "img": "assets/img/briefs/bigbetcc-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/bigbetcc-p01.webp", "assets/img/briefs/bigbetcc-p02.webp", "assets/img/briefs/bigbetcc-p06.webp", "assets/img/briefs/bigbetcc-p11.webp"], "url": "https://drive.google.com/file/d/1IkBbsYcspFQRGCm9VoGAO_VS7q9B5E_7/view"}, {"kind": "brief", "label": "Deodorant Invisible Care · Indomaret", "img": "assets/img/briefs/deo-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/deo-p01.webp", "assets/img/briefs/deo-p02.webp"], "url": "https://drive.google.com/file/d/1GtVbySuNJIt58l_TAvZtA4ZDgIUCtv_t/view"}]}]}, {"kicker": "On-ground activations", "title": "Six brand activations, on site", "text": "Directed on site content production across <b>6 brand activations</b> (BYON Grand Prix 2026, IMX 2026, Brightspot 2026, BYON GP Fighters Photoshoot, Shake Out Run, and Gaikindo Auto Week) and managed on set talent interviews, including <b>Indra Priawan</b> for the Festive campaign.", "groups": [{"name": "BYON GP · Kahf Booth", "new": true, "media": [{"kind": "video", "label": "Inside the Kahf Booth", "img": "assets/img/kahf/v_byon_main.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_main.mp4", "url": "https://drive.google.com/file/d/1sBdknOBMscu9M6Xxrm9u3rf5X7ve96Cu/view", "note": "The main promo from the Kahf booth, starring Kahf Face Wash Skin Energizing and Brightening and Antiperspirant Deodorant Extra Dry. From first take to final cut, it never left the venue."}, {"kind": "video", "label": "Fresh Face, Fight Night", "img": "assets/img/kahf/v_byon_fw.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_fw.mp4", "url": "https://drive.google.com/file/d/115H_ouE6KpXP7NjUUbo-OL0hiO9_aP_e/view", "note": "A quick booth moment for Kahf Face Wash Skin Energizing and Brightening, the blue one. Captured and cut right there at the booth."}, {"kind": "video", "label": "Stay Dry Ringside", "img": "assets/img/kahf/v_byon_deo.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_deo.mp4", "url": "https://drive.google.com/file/d/16EBXmIDbP5Z_M_dc75SvQsGVyJ61Xk8g/view", "note": "Kahf Antiperspirant Deodorant Extra Dry, the black one, gets its own booth spotlight. Filmed and edited at ringside, not back at the office."}, {"kind": "video", "label": "Andrew's Booth Skit", "img": "assets/img/kahf/v_byon_andrew.webp", "w": 540, "h": 960, "src": "assets/video/kahf/byon_andrew.mp4", "url": "https://drive.google.com/file/d/1gNkzCzTuL1KfFu1ackTDciORadDNQye5/view", "note": "Directed a playful on-site skit with KOL Andrew at the Kahf booth during BYON Grand Prix. Designed to keep things light and entertaining while putting Kahf Extra Dry Deodorant front and center.", "ft": "Andrew (Michael Klakson)"}]}, {"name": "IMX 2026", "media": [{"kind": "video", "label": "Tanya Kahf Bro — car care", "img": "assets/img/kahf/imx_v1.webp", "w": 720, "h": 1280, "src": "assets/video/kahf-imx_v1.mp4", "url": "https://drive.google.com/file/d/16yQUA67bHgsGrr1MhZaYgTx7zAa5DZie/view"}, {"kind": "video", "label": "Tanya Kahf Bro — heat in the car", "img": "assets/img/kahf/imx_v2.webp", "w": 720, "h": 1280, "src": "assets/video/kahf-imx_v2.mp4", "url": "https://drive.google.com/file/d/1cHI7U_l5OhWddjpRDFO8Na_WeQU3wNZj/view"}, {"kind": "photo", "label": "Kahf livery car", "img": "assets/img/kahf/imx_p1.webp", "w": 1600, "h": 1200}, {"kind": "photo", "label": "On the IMX floor", "img": "assets/img/kahf/imx_p2.webp", "w": 1200, "h": 1600}, {"kind": "photo", "label": "Booth display", "img": "assets/img/kahf/imx_p3.webp", "w": 900, "h": 1600}]}, {"name": "Brightspot 2026", "media": [{"kind": "video", "label": "Andreas · interview", "img": "assets/img/kahf/v_bs1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/bs1.mp4", "url": "https://drive.google.com/file/d/1RnrU-DCGjvGslQkZAGuqTA1MrRmmOYmU/view", "ft": "Andreas"}]}, {"name": "BYON GP Fighters Photoshoot", "media": [{"kind": "photo", "label": "KKCal · face wash", "img": "assets/img/kahf/byon_kkcal.webp", "w": 900, "h": 1600, "ft": "KKCal"}, {"kind": "photo", "label": "King Haris · deodorant", "img": "assets/img/kahf/byon_haris.webp", "w": 900, "h": 1600, "ft": "King Haris"}, {"kind": "photo", "label": "King Haris & KKCal", "img": "assets/img/kahf/byon_both.webp", "w": 900, "h": 1600, "ft": "King Haris & KKCal"}, {"kind": "photo", "label": "Aditya Armadani · face wash", "img": "assets/img/kahf/byon_adt.webp", "w": 900, "h": 1600, "ft": "Aditya Armadani"}]}, {"name": "Shake Out Run", "media": [{"kind": "photo", "label": "Shake-out run", "img": "assets/img/kahf/sor_p1.webp", "w": 1200, "h": 1600}, {"kind": "photo", "label": "Shooting content on site", "img": "assets/img/kahf/sor_p2.webp", "w": 1200, "h": 1600}]}, {"name": "Gaikindo Auto Week", "media": [{"kind": "video", "label": "Hydra Aquagel", "img": "assets/img/kahf/v_gaw1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw1.mp4", "url": "https://drive.google.com/file/d/1gekvtfHANDDjLsY9L0nPNFnUGm9NmYrl/view"}, {"kind": "video", "label": "Sunscreen", "img": "assets/img/kahf/v_gaw2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw2.mp4", "url": "https://drive.google.com/file/d/1lOsGQvSizxKYWRRpKWZmsftYY7pEAvhD/view"}, {"kind": "video", "label": "Deodorant", "img": "assets/img/kahf/v_gaw3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/gaw3.mp4", "url": "https://drive.google.com/file/d/1QRC2_JYbk09-DsxNxOqQbdctxL94JTKl/view"}]}, {"name": "Festive · Indra Priawan", "media": [{"kind": "video", "label": "Interview · values", "img": "assets/img/kahf/v_in1.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in1.mp4", "url": "https://drive.google.com/file/d/1ETTMY4PwqUf4xZSmkD__UkAjEVVTsBM9/view", "ft": "Indra Priawan"}, {"kind": "video", "label": "Top 3 products", "img": "assets/img/kahf/v_in2.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in2.mp4", "url": "https://drive.google.com/file/d/15ZHHHU7SBlD0vb2o9bJznz-gdLlyxHYP/view", "ft": "Indra Priawan"}, {"kind": "video", "label": "Sensitive-skin routine", "img": "assets/img/kahf/v_in3.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in3.mp4", "url": "https://drive.google.com/file/d/1HrSfKQGdEYbIiQU575A0pAEdxNydbeFU/view", "ft": "Indra Priawan"}, {"kind": "video", "label": "Deodorant Invisible Care", "img": "assets/img/kahf/v_in4.webp", "w": 540, "h": 960, "src": "assets/video/kahf/in4.mp4", "url": "https://drive.google.com/file/d/12aTt7mOA10XsTpKyuZoBzgDYmHBAuagb/view", "ft": "Indra Priawan"}]}]}, {"kicker": "Instagram", "title": "Stories, retail feeds & BAU briefs", "layout": "fit", "text": "Delivered Instagram Story assets across <b>9 promotional pushes</b> for 11.11 and 12.12 (1 to 12 Dec), alongside modern trade retail feed concepts (<b>Bigbet</b> for Alfamart, Indomaret, and Alfamidi) and Business As Usual (BAU) feed briefs for <b>Sunscreen Acne Calming</b> and Deodorant Antiperspirant Invisible Care.", "groups": [{"name": "Bigbet · modern trade feeds", "media": [{"kind": "image", "label": "Series · “Kalo … bisa ngomong”", "img": "assets/img/kahf/frame_bigbet.webp", "w": 2208, "h": 960, "pages": ["assets/img/kahf/bb1.webp", "assets/img/kahf/bb2.webp", "assets/img/kahf/bb3.webp"]}, {"kind": "brief", "label": "Bigbet · feeds concept deck", "img": "assets/img/briefs/bigbetfc-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/bigbetfc-p01.webp", "assets/img/briefs/bigbetfc-p02.webp", "assets/img/briefs/bigbetfc-p06.webp"], "url": "https://docs.google.com/presentation/d/1yxP1ce10f7kizjKRtGSlJKvo9uDfBCOT/edit"}]}, {"name": "BAU · Sunscreen Acne Calming", "media": [{"kind": "image", "label": "Carousel 1 · Panasnya ngejar muka · 2 slides", "img": "assets/img/kahf/car1.webp", "w": 1460, "h": 960, "pages": ["assets/img/kahf/ss1.webp", "assets/img/kahf/ss2.webp"]}, {"kind": "image", "label": "Carousel 2 · Seharian depan laptop · 3 slides", "img": "assets/img/kahf/car2.webp", "w": 2200, "h": 960, "pages": ["assets/img/kahf/ss3.webp", "assets/img/kahf/ss4.webp", "assets/img/kahf/ss5.webp"]}, {"kind": "image", "label": "Carousel 3 · Rute akhirnya lancar · 2 slides", "img": "assets/img/kahf/car3.webp", "w": 1460, "h": 960, "pages": ["assets/img/kahf/ss6.webp", "assets/img/kahf/ss7.webp"]}, {"kind": "brief", "label": "Sunscreen · feeds concept deck", "img": "assets/img/briefs/sunep-p01.webp", "w": 1600, "h": 900, "pages": ["assets/img/briefs/sunep-p01.webp", "assets/img/briefs/sunep-p02.webp", "assets/img/briefs/sunep-p06.webp"], "url": "https://drive.google.com/file/d/1V40FQT6Oi2Q9el8TgUkxl9k1c-G2g129/view"}]}]}],
   },
   {
     org: "MAP Active",
@@ -3833,7 +4021,7 @@ const SECTION_META = [
 
   const pageMedia = (i) => {
     const p = PG.x.pager[i];
-    return p.groups ? p.groups[PG.grp[i] || 0].media : p.media;
+    return p.groups ? p.groups[PG.grp[i] || 0].media : (p.media || []);
   };
 
   const ICON_EXPAND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`;
@@ -3849,6 +4037,7 @@ const SECTION_META = [
         <span class="pm__img">
           <img src="${esc(m.img)}" alt="" decoding="async">
           <span class="pm__badge">${esc(MKIND[m.kind] || "")}</span>
+          ${m.ft ? `<span class="pm__ft"><i aria-hidden="true">ft.</i>${esc(m.ft)}</span>` : ""}
           <span class="pm__ic">${playable ? ICON_PLAY : ICON_EXPAND}</span>
         </span>
         <span class="pm__cap">${m.stat ? `<b>${esc(m.stat)}</b>` : ""}${esc(m.label)}</span>
@@ -3949,11 +4138,186 @@ const SECTION_META = [
     n.hidden = strip.scrollLeft >= max - 4;
   }
 
+
+  const ICON_SND_ON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+  const ICON_SND_OFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>`;
+
+
+  /* ---------- FRESH SEAL — penanda "baru" yang bisa dipakai ulang ----------
+     freshSeal()            → segel bulat berputar "LATEST DROP ✦ ..." dengan NEW di tengah
+     freshSeal({size:"sm"}) → versi kecil untuk sudut kartu / chip
+     Pakai di mana saja: cukup beri data `new: true` pada media atau grup. */
+  /* FRESH TAG — penanda "baru" yang tenang dan bisa dipakai ulang.
+     freshSeal({ label, date })  → tag datar: [NEW] Latest drop · Dec 2026
+     freshSeal({ size: "xs" })   → tag mini di sudut chip/kartu */
+  function freshSeal(o = {}) {
+    const label = o.label || "Latest drop";
+    if (o.size === "xs") return `<span class="fresh fresh--xs" role="img" aria-label="New">New</span>`;
+    return `<span class="fresh" role="img" aria-label="${esc(label)}${o.date ? `, ${esc(o.date)}` : ""}">
+      <b><i aria-hidden="true"></i>New</b><span>${esc(label)}</span>${o.date ? `<small>${esc(o.date)}</small>` : ""}</span>`;
+  }
+
+  /* ---------- LATEST DROP (v33) ----------
+     Carousel kartu: depan, kanan, kiri, dua di belakang. Tidak ada teks atau
+     dekorasi yang menumpuk: kolom teks kiri, panggung kartu tengah (kartu
+     dijepit agar tak keluar kolomnya), kolom ronde & tombol kanan.
+     - kartu depan diputar otomatis tanpa suara; tombol suara di pojoknya
+     - tahan klik kiri + geser: SEMUA kartu ikut kursor; lepas = terkunci ke
+       kartu terdekat (geser kiri = kartu kanan maju) */
+  function latestHTML(p, i) {
+    return `
+      <article class="pgr__pg pgr__pg--lt" data-p="${i}" aria-label="Latest drop: ${esc(p.title)}">
+        <div class="lt${p.theme ? ` lt--${p.theme}` : ""}">
+          <div class="lt__info">
+            <div class="lt__top">
+              ${freshSeal({ label: p.kicker, date: p.date })}
+              <div>
+                ${p.org ? `<p class="lt__org">${esc(p.org)}</p>` : ""}
+                <h4>${esc(p.title)}</h4>
+              </div>
+              ${p.tape ? `<dl class="lt__tape">${p.tape.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+            </div>
+            <div class="lt__txt" aria-live="polite"><b id="ltLab"></b><span id="ltNote"></span></div>
+          </div>
+          <div class="lt__deck" id="ltDeck">${p.media.map((m, k) => `
+            <div class="lt__c lt__c--${m.kind}" role="button" tabindex="0" data-k="${k}" data-r="${m.w / m.h}" aria-label="${esc(MKIND[m.kind] || "Open")}: ${esc(m.label)}">
+              <span class="lt__img">
+                ${m.kind === "video"
+                  ? `<video src="${esc(m.src)}" poster="${esc(m.img)}" muted loop playsinline preload="metadata"></video>`
+                  : `<img src="${esc(m.img)}" alt="" decoding="async" draggable="false">`}
+                <span class="pm__badge">${esc(MKIND[m.kind] || "")}</span>
+                ${m.ft ? `<span class="pm__ft"><i aria-hidden="true">ft.</i>${esc(m.ft)}</span>` : ""}
+                ${m.kind === "video" ? `<button class="lt__snd" type="button" aria-label="Turn sound on">${ICON_SND_OFF}</button>` : ""}
+                <span class="pm__ic">${ICON_EXPAND}</span>
+              </span>
+            </div>`).join("")}
+          </div>
+          <div class="lt__side">
+            <div class="lt__round"><small>Round</small><b id="ltN">01</b><small id="ltOf">/ 05</small></div>
+            <div class="lt__ctl">
+              <button class="lt__b" type="button" data-lt="-1" aria-label="Previous">${ICON_L}</button>
+              <button class="lt__b lt__b--go" type="button" data-lt="1" aria-label="Next">Next ${ICON_R}</button>
+            </div>
+            <p class="lt__hint"><i aria-hidden="true"></i>Hold &amp; drag to swipe</p>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  const LT = { order: [], cur: 0, muted: true, drag: null, dragged: false };
+  /* pose per jarak dari kartu depan (d): 0 depan, 1 kanan, -1 kiri, ±2 belakang */
+  const LT_POSE = {
+    "0":  { x: 0,    y: 0,    rot: -1,  sc: 1,   op: 1,  z: 40 },
+    "1":  { x: 1,    y: -.05, rot: 6,   sc: .7,  op: 1,  z: 30 },
+    "-1": { x: -1,   y: .06,  rot: -7,  sc: .72, op: 1,  z: 31 },
+    "2":  { x: .62,  y: .1,   rot: 12,  sc: .52, op: .45, z: 20 },
+    "-2": { x: -.6,  y: -.09, rot: -13, sc: .54, op: .45, z: 21 },
+  };
+  const ltRel = (k, cur, n) => { let d = ((k - cur) % n + n) % n; if (d > n / 2) d -= n; return Math.max(-2, Math.min(2, d)); };
+  function ltGeom() {
+    const pg = $('#pgr .pgr__pg--lt'); if (!pg) return null;
+    const deck = $(".lt__deck", pg), cards = $$(".lt__c", pg);
+    const W = deck.clientWidth, H = deck.clientHeight;
+    if (!W || !H) return null;
+    const rs = cards.map((c) => +c.dataset.r || .5625);
+    let A = Infinity;    /* luas sama: 9:16 setinggi panggung, 16:9 tidak jomplang */
+    rs.forEach((r) => { A = Math.min(A, (H * .97) ** 2 * r, (W * (r > 1 ? .95 : .68)) ** 2 / r); });
+    const size = rs.map((r) => [Math.sqrt(A * r), Math.sqrt(A / r)]);
+    return { pg, deck, cards, W, H, size };
+  }
+  /* posisi akhir satu kartu pada jarak d, dijepit di dalam panggung */
+  function ltPoseOf(G, k, d) {
+    const P = LT_POSE[d], [w, h] = G.size[k];
+    const front = G.size[LT.cur][0];
+    let x = d === 0 ? 0 : Math.abs(d) === 1 ? P.x * (front / 2 + (w * P.sc) * .22) : P.x * front * .62;
+    const t = Math.abs(P.rot) * Math.PI / 180;
+    const hw = (w * Math.cos(t) + h * Math.sin(t)) * P.sc / 2, hh = (w * Math.sin(t) + h * Math.cos(t)) * P.sc / 2;
+    const lim = G.W / 2 - hw - 6;
+    if (Math.abs(x) > lim) x = Math.sign(x || 1) * Math.max(0, lim);
+    let y = P.y * G.H; const limY = G.H / 2 - hh - 4;
+    if (Math.abs(y) > limY) y = Math.sign(y || 1) * Math.max(0, limY);
+    return { x, y, rot: P.rot, sc: P.sc, op: P.op, z: P.z };
+  }
+  function ltApply(G, t) {        /* t: -1..1 = progres geser (negatif = ke kartu kanan) */
+    const n = G.cards.length;
+    G.cards.forEach((c, k) => {
+      const [w, h] = G.size[k];
+      c.style.width = `${Math.round(w)}px`; c.style.height = `${Math.round(h)}px`;
+      const d = ltRel(k, LT.cur, n);
+      let a = ltPoseOf(G, k, d);
+      if (t) {
+        const d2 = Math.max(-2, Math.min(2, d + (t < 0 ? -1 : 1)));
+        const b = ltPoseOf(G, k, d2), u = Math.abs(t);
+        a = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, rot: a.rot + (b.rot - a.rot) * u, sc: a.sc + (b.sc - a.sc) * u,
+              op: a.op + (b.op - a.op) * u, z: u > .5 ? b.z : a.z };
+      }
+      c.style.setProperty("--x", `${a.x.toFixed(1)}px`); c.style.setProperty("--y", `${a.y.toFixed(1)}px`);
+      c.style.setProperty("--rot", `${a.rot.toFixed(2)}deg`); c.style.setProperty("--sc", a.sc.toFixed(3));
+      c.style.opacity = a.op; c.style.zIndex = a.z;
+      c.dataset.slot = d === 0 ? 0 : d === 1 ? 2 : d === -1 ? 1 : 3;
+      c.tabIndex = Math.abs(d) <= 1 ? 0 : -1;
+    });
+  }
+  function ltLayout() {
+    const G = ltGeom(); if (!G) return;
+    ltApply(G, 0);
+    const front = G.cards[LT.cur];
+    G.cards.forEach((c) => {
+      const v = $("video", c); if (!v) return;
+      const on = c === front && G.pg.dataset.pos === "0" && !PV.open;
+      v.muted = on ? LT.muted : true;
+      const b = $(".lt__snd", c);
+      if (b) { b.innerHTML = LT.muted ? ICON_SND_OFF : ICON_SND_ON; b.setAttribute("aria-label", LT.muted ? "Turn sound on" : "Turn sound off"); }
+      if (on) { v.preload = "auto"; const pl = v.play(); if (pl) pl.catch(() => { v.muted = true; LT.muted = true; v.play().catch(() => {}); }); }
+      else if (!v.paused) v.pause();
+    });
+    const m = PG.x.pager[+G.pg.dataset.p].media[LT.cur];
+    $("#ltLab").textContent = m.label; $("#ltNote").textContent = m.note || "";
+    $("#ltN").textContent = String(LT.cur + 1).padStart(2, "0");
+    $("#ltOf").textContent = `/ ${String(G.cards.length).padStart(2, "0")}`;
+  }
+  function ltShuffle(to) {
+    const n = LT.order.length; if (!n) return;
+    LT.cur = typeof to === "number" ? (LT.cur + to + n) % n : to.k;
+    ltLayout();
+  }
+  function ltDragInit(host) {
+    host.addEventListener("pointerdown", (e) => {
+      const deck = e.target.closest(".lt__deck");
+      if (!deck || e.button !== 0 || e.target.closest(".lt__snd")) return;
+      const pg = deck.closest(".pgr__pg"); if (!pg || pg.dataset.pos !== "0") return;
+      LT.drag = { x: e.clientX, y: e.clientY, dx: 0, deck, id: e.pointerId, on: false, G: ltGeom() };
+    });
+    host.addEventListener("pointermove", (e) => {
+      const d = LT.drag; if (!d || e.pointerId !== d.id || !d.G) return;
+      d.dx = e.clientX - d.x;
+      if (!d.on && Math.abs(d.dx) > 8 && Math.abs(d.dx) > Math.abs(e.clientY - d.y)) {
+        d.on = true; d.deck.classList.add("dragging");
+        try { d.deck.setPointerCapture(d.id); } catch (_) {}
+      }
+      if (!d.on) return;
+      const span = Math.max(160, d.G.W * .38);
+      ltApply(d.G, Math.max(-1, Math.min(1, d.dx / span)));
+    });
+    const end = (e) => {
+      const d = LT.drag; if (!d || e.pointerId !== d.id) return;
+      LT.drag = null;
+      if (!d.on) return;
+      LT.dragged = true; setTimeout(() => (LT.dragged = false), 80);
+      d.deck.classList.remove("dragging");
+      const span = Math.max(160, d.G.W * .38), t = d.dx / span;
+      if (Math.abs(t) > .22) ltShuffle(t < 0 ? 1 : -1); else ltLayout();   /* lepas: terkunci ke kartu terdekat */
+    };
+    host.addEventListener("pointerup", end);
+    host.addEventListener("pointercancel", end);
+  }
+
   function pageHTML(p, i, n) {
+    if (p.latest) return latestHTML(p, i);
     const two = (v) => String(v).padStart(2, "0");
     const groups = p.groups
       ? `<div class="pgr__grp" role="tablist" aria-label="Activations">${p.groups.map((g, gi) =>
-          `<button type="button" role="tab" data-g="${gi}" class="${gi === 0 ? "on" : ""}" aria-selected="${gi === 0}">${esc(g.name)}<i>${g.count || g.media.length}</i></button>`).join("")}</div>`
+          `<button type="button" role="tab" data-g="${gi}" class="${gi === 0 ? "on" : ""}" aria-selected="${gi === 0}">${esc(g.name)}${g.new ? freshSeal({ size: "xs" }) : ""}<i>${g.count || g.media.length}</i></button>`).join("")}</div>`
       : "";
     const media = p.groups ? p.groups[0].media : p.media;
     /* halaman tanpa bukti visual: angka besar dari CV, bukan galeri kosong */
@@ -3966,7 +4330,7 @@ const SECTION_META = [
       <article class="pgr__pg" data-p="${i}" aria-label="Highlight ${i + 1} of ${n}: ${esc(p.kicker)}">
         <div class="pgr__in">
           <div class="pgr__txt">
-            <div class="pgr__hd"><span class="pgr__n">${two(i + 1)}<small>/ ${two(n)}</small></span><span class="pgr__k">${esc(p.kicker)}</span></div>
+            <div class="pgr__hd"><span class="pgr__n">${two(i + (PG.x.pager[0].latest ? 0 : 1))}<small>/ ${two(n - (PG.x.pager[0].latest ? 1 : 0))}</small></span><span class="pgr__k">${esc(p.kicker)}</span></div>
             <h4>${esc(p.title)}</h4>
             <p class="pgr__t">${raw(p.text)}</p>
             ${groups}
@@ -4004,13 +4368,27 @@ const SECTION_META = [
         <div class="pgr__rail" role="tablist" aria-label="Highlights">${x.pager.map((p, i) =>
           `<button type="button" role="tab" data-j="${i}" aria-label="${esc(p.kicker)}"><span>${esc(p.kicker)}</span></button>`).join("")}</div>
       </div>`;
+    LT.order = x.pager[0].latest ? x.pager[0].media.map((_, k) => k) : []; LT.cur = 0;
+    ltMeasureHead();
+    /* susunan awal: kartu utama di tengah, dua kartu berikutnya di kiri & kanan */
     pgSet(0);
     prefetchPager();
-    requestAnimationFrame(() => sizeTiles());
+    requestAnimationFrame(() => { ltMeasureHead(); sizeTiles(); ltLayout(); });
+  }
+
+  /* tinggi pita judul modal → --hd; panggung pager selalu setinggi penuh */
+  function ltMeasureHead() {
+    const box = $("#xppBox"); if (!box) return;
+    const h = $(".xpp__head", box), r = $(".xpp__role", box);
+    if (!h || !r) return;
+    const hd = Math.round(r.offsetTop + r.offsetHeight - h.offsetTop + 8);   /* offset: kebal transform animasi buka */
+    if (hd < 40) return;
+    box.style.setProperty("--hd", `${hd}px`);
   }
 
   function closePager() {
     PG.x = null;
+    $("#xppBox")?.classList.remove("is-lt");
     const h = $("#xppPager");
     if (h) h.innerHTML = "";
   }
@@ -4040,6 +4418,11 @@ const SECTION_META = [
       b.setAttribute("aria-selected", k === i);
     });
     PG.list = pageMedia(i);
+    /* Latest drop tampil langsung di atas layar gelap, tanpa kotak putih */
+    /* geometri panggung tidak berubah antara Latest dan sorotan lain — jadi
+       kartu sorotan tidak membesar lalu mengecil mendadak */
+    $("#xppBox").classList.toggle("is-lt", !!x.pager[i].latest);
+    if (LT.order.length) ltLayout();
   }
 
   function pgGo(i) {
@@ -4065,6 +4448,19 @@ const SECTION_META = [
       const pg = t.closest(".pgr__pg");
       if (!pg) return;
       if (pg.dataset.pos !== "0") return pgGo(+pg.dataset.p);
+      if (pg.classList.contains("pgr__pg--lt")) {
+        if (LT.dragged) return;
+        if (t.closest(".lt__snd")) { LT.muted = !LT.muted; return ltLayout(); }
+        const b = t.closest("[data-lt]");
+        if (b) return ltShuffle(+b.dataset.lt);
+        const c = t.closest(".lt__c");
+        if (c) {
+          if (+c.dataset.k === LT.cur) { PG.list = PG.x.pager[+pg.dataset.p].media; $("video", c)?.pause(); return pvOpen(+c.dataset.k); }
+          return ltShuffle({ k: +c.dataset.k });
+        }
+        if (t.closest(".lt__deck")) return ltShuffle(1);   /* klik ruang kosong = kartu berikutnya */
+        return;
+      }
       const g = t.closest(".pgr__grp button");
       if (g) {
         const i = +pg.dataset.p, gi = +g.dataset.g;
@@ -4093,7 +4489,8 @@ const SECTION_META = [
     host.addEventListener("scroll", (e) => {
       if (e.target.classList && e.target.classList.contains("pgr__media")) galNav(e.target);
     }, true);
-    window.addEventListener("resize", () => { if (PG.x) sizeTiles(); });
+    window.addEventListener("resize", () => { if (PG.x) { ltMeasureHead(); sizeTiles(); ltLayout(); } });
+    ltDragInit(host);
 
     /* Roda mouse: selama isi halaman aktif masih bisa digulir, roda menggulir
        isinya. Begitu mentok di ujung, gulir berikutnya membalik halaman.
@@ -4108,7 +4505,7 @@ const SECTION_META = [
       if (Math.abs(dy) < 3) return;
       const now = Date.now();
       if (now < PG.lock) { e.preventDefault(); PG.lock = Math.max(PG.lock, now + 320); return; }
-      const act = $('#pgr .pgr__pg[data-pos="0"] .pgr__in');
+      const act = $('#pgr .pgr__pg[data-pos="0"] :is(.pgr__in, .lt)');
       if (!act) return;
       const atBot = act.scrollTop + act.clientHeight >= act.scrollHeight - 2;
       const atTop = act.scrollTop <= 1;
@@ -4124,7 +4521,7 @@ const SECTION_META = [
     host.addEventListener("touchstart", (e) => {
       if (!PG.x) return;
       ty = e.touches[0].clientY; tx = e.touches[0].clientX;
-      tAct = $('#pgr .pgr__pg[data-pos="0"] .pgr__in');
+      tAct = $('#pgr .pgr__pg[data-pos="0"] :is(.pgr__in, .lt)');
       const col = e.target.closest(".fit--col");
       const edge = (el) => ({ top: el.scrollTop <= 1, bot: el.scrollTop + el.clientHeight >= el.scrollHeight - 2 });
       tAct = tAct ? edge(tAct) : null;
@@ -4139,6 +4536,12 @@ const SECTION_META = [
       if (dy < 0 && tAct.top) pgGo(PG.cur - 1);
     }, { passive: true });
 
+    document.addEventListener("keydown", (e) => {
+      if (!PG.x || PV.open || !LT.order.length) return;
+      const pg = $('#pgr .pgr__pg--lt[data-pos="0"]'); if (!pg) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); ltShuffle(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); ltShuffle(-1); }
+    });
     $("#pmvX").addEventListener("click", pvClose);
     $("#pmvPrev").addEventListener("click", () => pvStep(-1));
     $("#pmvNext").addEventListener("click", () => pvStep(1));
@@ -4166,7 +4569,7 @@ const SECTION_META = [
           </div>
         </div>`;
     } else if (m.kind === "video") {
-      html = `<video class="pmv__v" src="${esc(m.src)}" poster="${esc(m.img)}" controls autoplay playsinline></video>`;
+      html = `<video class="pmv__v" src="${esc(m.src)}" poster="${esc(m.img)}" controls autoplay playsinline preload="auto"></video>`;
     } else if (m.pages && m.pages.length) {
       /* brief: seluruh halaman deck, digulir di dalam penampil */
       html = `<div class="pmv__doc${m.kind !== "brief" ? " tall" : ""}">${m.pages.map((src, i) =>
@@ -4179,12 +4582,26 @@ const SECTION_META = [
     st.innerHTML = html;
     $("#pmvT").textContent = m.label;
     $("#pmvN").textContent = `${PV.i + 1} / ${PG.list.length}`;
-    const open = $("#pmvOpen");
-    if (m.url) { open.hidden = false; open.href = m.url; } else { open.hidden = true; open.removeAttribute("href"); }
     $("#pmvPrev").disabled = PV.i === 0;
     $("#pmvNext").disabled = PV.i === PG.list.length - 1;
   }
+  /* video gagal dimuat (file belum ter-upload, jaringan putus) → tampilkan
+     cover + tombol ke file asli, bukan pemutar kosong */
+  document.addEventListener("error", (e) => {
+    const v = e.target;
+    if (!(v instanceof HTMLVideoElement) || !v.classList.contains("pmv__v")) return;
+    const m = PG.list && PG.list[PV.i]; if (!m) return;
+    v.outerHTML = `<div class="pmv__fail">
+      <span class="pmv__failimg"><img src="${esc(m.img)}" alt="">
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5H14a2 2 0 0 1 2 2v3.3l1 1L22 8v8"/><path d="M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="m2 2 20 20"/></svg></i>
+        <em>Video unavailable</em></span>
+      <div><small>Preview only · cover image</small><b>This clip didn't load here.</b>
+      <span>The video file is missing from this copy of the site (folder assets/video). The original still plays on Google Drive.</span>
+      ${m.url ? `<a class="btn btn--y" href="${esc(m.url)}" target="_blank" rel="noopener">Watch the original ↗</a>` : ""}</div></div>`;
+  }, true);
+
   function pvOpen(k) {
+    $$("#pgr .lt__c video").forEach((v) => v.pause());
     if (!PG.list[k]) return;
     PV.open = true; PV.i = k;
     pvRender();
